@@ -9,6 +9,11 @@ jobs:
         run: |
           mkdir -p app/src/main/res/xml app/src/main/java/com/bot/patchpanic
 
+          cat << 'EOF' > gradle.properties
+          android.useAndroidX=true
+          org.gradle.jvmargs=-Xmx2048m
+          EOF
+
           cat << 'EOF' > settings.gradle
           pluginManagement {
               repositories {
@@ -261,6 +266,8 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
@@ -272,3 +279,4 @@ jobs:
         with:
           name: PatchPanicBot-APK
           path: app/build/outputs/apk/debug/app-debug.apk
+          
